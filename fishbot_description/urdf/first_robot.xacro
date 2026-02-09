@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="first_robot">
+    <xacro:macro name="base_link" params="length radius">
+            <!-- 机器人身体 -->
+        <link name="base_link">
+            <!-- 部件的外观描述 -->
+            <visual>
+                <!-- 沿着自己几何中心的偏移和旋转量 -->
+                <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+                <!-- 几何形状 -->
+                <geometry>
+                    <cylinder radius="${radius}" length="${length}"/>
+                </geometry>
+                <!-- 颜色材质 -->
+                <material name="white">
+                    <color rgba="1.0 1.0 1.0 0.5"/>
+                </material>
+            </visual>
+        </link>
+    </xacro:macro>
+
+    <xacro:macro name="imu_link" params="imu_name xyz">
+            <!-- 机器人IMU部件，惯性测量传感器 -->
+        <link name="${imu_name}">
+            <!-- 部件的外观描述 -->
+            <visual>
+                <!-- 沿着自己几何中心的偏移和旋转量 -->
+                <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+                <!-- 几何形状 -->
+                <geometry>
+                    <box size="0.02 0.02 0.02"/>
+                </geometry>
+                <!-- 颜色材质 -->
+                <material name="black">
+                    <color rgba="0.0 0.0 0.0 0.5"/>
+                </material>
+            </visual>
+        </link>
+    <!-- 机器人关节连接,用来连接机器人各个部件，实现运动 -->
+    <joint name="${imu_name}_joint" type="fixed">
+        <origin xyz="${xyz}" rpy="0.0 0.0 0.0"/>
+        <parent link="base_link"/>
+        <child link="${imu_name}"/>
+    </joint>
+    </xacro:macro>
+    
+    <xacro:base_link length="0.12" radius="0.10"/>
+    <xacro:imu_link imu_name="imu_link_1" xyz="0.0 0.0 0.03"/>
+    <xacro:imu_link imu_name="imu_link_2" xyz="0.0 0.0 -0.03"/>
+</robot>
