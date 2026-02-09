@@ -2,6 +2,10 @@ import rclpy
 from geometry_msgs.msg import PoseStamped, Pose
 from nav2_simple_commander.robot_navigator import BasicNavigator, TaskResult
 from tf2_ros import TransformListener, Buffer
+# patch for numpy < 1.24
+import numpy as np
+if not hasattr(np, 'float'):
+    np.float = float
 from tf_transformations import euler_from_quaternion, quaternion_from_euler
 from rclpy.duration import Duration
 # 添加服务接口
@@ -28,6 +32,9 @@ class PatrolNode(BasicNavigator):
         self.latest_image = None
         self.subscription_image = self.create_subscription(
             Image, '/camera_sensor/image_raw', self.image_callback, 10)
+
+    def speach_text(self, text):
+        self.get_logger().info(text)
 
     def image_callback(self, msg):
         """
